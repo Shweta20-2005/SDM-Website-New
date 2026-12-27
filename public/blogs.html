@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO Meta Tags -->
+  <title>Technical Blogs &amp; DIY Engineering Guides | S. Diy</title>
+  <meta name="description" content="Explore S. Diy technical blogs covering ESP32 IoT smart home energy monitoring, SQLite performance tuning for Node.js, and Technical SEO architecture with Core Web Vitals and Schema markup." />
+  <meta name="keywords" content="S. Diy tech blog, ESP32 energy monitor tutorial, SQLite WAL mode Node.js, technical SEO guide, Core Web Vitals, JSON-LD schema markup, DIY electronics" />
+  <meta name="author" content="S. Diy Engineering" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#FFD200" />
+  <link rel="canonical" href="http://localhost:3000/blogs.html" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="blog" />
+  <meta property="og:site_name" content="S. Diy" />
+  <meta property="og:title" content="Technical Blogs &amp; DIY Engineering Guides | S. Diy" />
+  <meta property="og:description" content="In-depth tutorials on IoT electronics, SQLite performance tuning, and Technical SEO engineered to grow organic traffic." />
+  <meta property="og:url" content="http://localhost:3000/blogs.html" />
+  <meta property="og:image" content="http://localhost:3000/images/blog-esp32-iot.jpg" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Technical Blogs &amp; DIY Engineering Guides | S. Diy" />
+  <meta name="twitter:description" content="Actionable guides on ESP32 IoT builds, SQLite optimization, and Technical SEO." />
+  <meta name="twitter:image" content="http://localhost:3000/images/blog-esp32-iot.jpg" />
+
+  <!-- Structured Data: Blog & Breadcrumb -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Blog",
+        "name": "S. Diy Technical Blogs",
+        "url": "http://localhost:3000/blogs.html",
+        "description": "Engineering guides on IoT smart home DIY, Node.js & SQLite performance, and Technical SEO.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "S. Diy",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "http://localhost:3000/images/s-diy-logo.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "http://localhost:3000/" },
+          { "@type": "ListItem", "position": 2, "name": "Technical Blogs", "item": "http://localhost:3000/blogs.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mrdiy_theme');
+        if (t === 'dark' || t === 'pink' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16">
+        <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="S. Diy home">
+          <img
+            data-brand-logo
+            src="/images/s-diy-logo.png"
+            alt="S. Diy logo"
+            class="brand-logo-img"
+          />
+          <span class="text-xl font-black tracking-tight text-main">S. <span style="color: var(--accent);">Diy</span></span>
+        </a>
+
+        <nav class="flex items-center gap-5 text-sm font-bold text-sub" aria-label="Navigation">
+          <a href="/" class="hover:opacity-80">Store</a>
+          <a href="/blogs.html" style="color: var(--accent);">Tech Blogs</a>
+          <a href="/admin.html" class="hover:opacity-80 hidden sm:inline">Admin</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <div class="theme-switcher" role="group" aria-label="Switch website theme">
+            <button type="button" class="theme-btn active" data-set-theme="light">☀ Light</button>
+            <button type="button" class="theme-btn" data-set-theme="dark">☾ Dark</button>
+            <button type="button" class="theme-btn" data-set-theme="pink">♥ Pink</button>
+          </div>
+          <a href="/" class="btn-brand px-3 py-1.5 rounded-lg text-xs hidden md:inline-flex">Shop Now</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Listing Section -->
+    <section id="blogs-listing-section">
+      <div class="max-w-3xl mb-10">
+        <nav class="text-xs font-semibold text-dim mb-3" aria-label="Breadcrumb">
+          <a href="/" class="hover:underline">Home</a> <span class="mx-1">/</span> <span class="text-main">Technical Blogs</span>
+        </nav>
+        <span class="badge-soft text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">Engineering &amp; Maker Guides</span>
+        <h1 class="text-3xl sm:text-5xl font-black text-main tracking-tight mt-4 mb-3">
+          S. Diy Technical Blogs
+        </h1>
+        <p class="text-base text-sub leading-relaxed">
+          Practical, hands-on tutorials written by engineers and makers — covering smart home IoT hardware, SQLite performance engineering, and modern Technical SEO architecture.
+        </p>
+      </div>
+
+      <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+        <div class="col-span-full py-12 text-center text-dim">Loading technical blogs...</div>
+      </div>
+    </section>
+
+    <!-- Full Article Reader -->
+    <article id="article-reader" class="hidden max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <button id="btn-back-to-list" type="button" class="btn-outline px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          ← Back to All Blogs
+        </button>
+        <button id="btn-copy-article-link" type="button" class="btn-brand px-4 py-2 rounded-xl text-xs font-bold cursor-pointer">
+          Share Article Link
+        </button>
+      </div>
+
+      <div class="surface-elevated rounded-3xl overflow-hidden">
+        <div class="overflow-hidden bg-slate-900" style="aspect-ratio: 16/9;">
+          <img id="art-image" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="p-6 sm:p-10 lg:p-12">
+          <div class="flex flex-wrap items-center gap-3 text-xs mb-4">
+            <span id="art-category" class="badge-discount px-3 py-1 rounded-full font-black uppercase tracking-wide"></span>
+            <span id="art-meta" class="text-dim font-semibold"></span>
+          </div>
+          <h1 id="art-title" class="text-2xl sm:text-4xl font-black text-main tracking-tight leading-tight mb-3"></h1>
+          <p id="art-author" class="text-sm font-bold text-sub mb-8 pb-6 border-b border-themed"></p>
+
+          <div id="art-content" class="prose-tech"></div>
+
+          <div class="mt-10 pt-6 border-t border-themed">
+            <div class="text-xs font-black uppercase tracking-wider text-dim mb-3">SEO Keywords &amp; Topics</div>
+            <div id="art-keywords" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="mt-8 surface-alt rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-extrabold text-main text-base">Building a project from this guide?</h3>
+              <p class="text-xs text-sub mt-1">Grab multimeters, screwdrivers, desk lamps, and organizers at S. Diy with code <strong>DIY10</strong>.</p>
+            </div>
+            <a href="/#shop-section" class="btn-accent px-5 py-2.5 rounded-xl text-xs font-bold whitespace-nowrap">Shop Tools →</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="border-t border-themed surface py-8 mt-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-dim">
+      <span>© 2026 S. Diy Technical Blogs. Indexed via <a href="/sitemap.xml" class="underline">sitemap.xml</a>.</span>
+      <div class="flex items-center gap-4">
+        <a href="/" class="hover:underline">Storefront</a>
+        <a href="/admin.html" class="hover:underline">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/blogs.js"></script>
+</body>
+</html>

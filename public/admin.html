@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | S. Diy</title>
+  <meta name="description" content="S. Diy Admin Control Panel to add categories, items and prices, discounts, view orders, and place orders." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#FFD200" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mrdiy_theme');
+        if (t === 'dark' || t === 'pink' || t === 'light') {
+          document.documentElement.setAttribute('data-theme', t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between gap-3 h-16">
+        <a href="/" class="flex items-center gap-2.5 shrink-0">
+          <img
+            data-brand-logo
+            src="/images/s-diy-logo.png"
+            alt="S. Diy logo"
+            class="brand-logo-img"
+          />
+          <span class="text-base sm:text-lg font-black text-main">S. <span style="color: var(--accent);">Diy</span> <span class="text-xs font-bold px-2 py-0.5 rounded-full ml-1" style="background: var(--brand-yellow); color: var(--brand-yellow-ink);">ADMIN</span></span>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="theme-switcher" role="group" aria-label="Switch website theme">
+            <button type="button" class="theme-btn active" data-set-theme="light">☀ Light</button>
+            <button type="button" class="theme-btn" data-set-theme="dark">☾ Dark</button>
+            <button type="button" class="theme-btn" data-set-theme="pink">♥ Pink</button>
+          </div>
+          <a href="/" class="btn-outline px-3 py-1.5 rounded-lg text-xs hidden sm:inline-flex">View Store</a>
+          <a href="/blogs.html" class="btn-outline px-3 py-1.5 rounded-lg text-xs hidden md:inline-flex">Blogs</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Login Gate -->
+  <section id="admin-login-gate" class="max-w-md mx-auto px-4 py-16">
+    <div class="surface-elevated rounded-3xl p-8">
+      <span class="badge-soft text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full">Restricted Area</span>
+      <h1 class="text-2xl font-black text-main mt-3 mb-1">Admin Sign In</h1>
+      <p class="text-xs text-dim mb-6">Manage categories, items, prices, discounts, and orders.</p>
+
+      <form id="admin-login-form" class="space-y-4">
+        <div>
+          <label for="admin-login-email" class="block text-xs font-bold text-sub mb-1">Admin Email</label>
+          <input id="admin-login-email" type="email" required value="ADMIN@GMAIL.COM" class="input-themed" />
+        </div>
+        <div>
+          <label for="admin-login-password" class="block text-xs font-bold text-sub mb-1">Password</label>
+          <input id="admin-login-password" type="password" required placeholder="Enter admin password" class="input-themed" />
+        </div>
+        <button type="submit" class="btn-accent w-full py-3 rounded-xl text-sm cursor-pointer">Sign In to Admin Panel</button>
+      </form>
+      <div class="surface-alt rounded-xl p-3 mt-5 text-[11px] text-sub">
+        Default credentials: <strong>ADMIN@GMAIL.COM</strong> / <strong>ADMIN@123</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin App -->
+  <div id="admin-app" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="flex flex-col lg:flex-row gap-6">
+      <!-- Sidebar -->
+      <aside class="lg:w-64 shrink-0">
+        <div class="surface-elevated rounded-2xl p-4 sticky top-20 space-y-1.5">
+          <div class="px-3 py-2 mb-2 border-b border-themed">
+            <div class="text-[11px] uppercase tracking-wider font-black text-dim">Signed in as</div>
+            <div id="admin-user-label" class="text-xs font-bold text-main truncate">admin@gmail.com</div>
+          </div>
+          <button type="button" data-admin-tab="dashboard" class="admin-tab active w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">Overview</button>
+          <button type="button" data-admin-tab="categories" class="admin-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">1. Categories</button>
+          <button type="button" data-admin-tab="products" class="admin-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">2. Items &amp; Prices</button>
+          <button type="button" data-admin-tab="discounts" class="admin-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">3. Discounts</button>
+          <button type="button" data-admin-tab="orders" class="admin-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">4. View Orders</button>
+          <button type="button" data-admin-tab="place-order" class="admin-tab w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">+ Place Order</button>
+          <div class="pt-3 mt-3 border-t border-themed">
+            <button id="btn-admin-logout" type="button" class="btn-outline w-full py-2 rounded-xl text-xs font-bold cursor-pointer">Logout</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Panels -->
+      <main class="flex-1 min-w-0 space-y-6">
+        <!-- Dashboard Panel -->
+        <section data-admin-panel="dashboard" class="space-y-6">
+          <div>
+            <h1 class="text-2xl sm:text-3xl font-black text-main tracking-tight">Store Overview</h1>
+            <p class="text-sm text-dim">Live SQLite metrics for S. Diy storefront.</p>
+          </div>
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-dim">Revenue</div>
+              <div id="stat-revenue" class="text-2xl font-black text-main mt-1">₹0</div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-dim">Orders</div>
+              <div id="stat-orders" class="text-2xl font-black text-main mt-1">0</div>
+              <div id="stat-pending" class="text-[11px] font-semibold mt-0.5" style="color: var(--accent);">0 pending</div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-dim">Items</div>
+              <div id="stat-products" class="text-2xl font-black text-main mt-1">0</div>
+            </div>
+            <div class="surface rounded-2xl p-4">
+              <div class="text-xs font-bold text-dim">Categories</div>
+              <div id="stat-categories" class="text-2xl font-black text-main mt-1">0</div>
+            </div>
+            <div class="surface rounded-2xl p-4 col-span-2 lg:col-span-1">
+              <div class="text-xs font-bold text-dim">Active Coupons</div>
+              <div id="stat-discounts" class="text-2xl font-black text-main mt-1">0</div>
+            </div>
+          </div>
+
+          <div class="surface-elevated rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-themed flex items-center justify-between">
+              <h2 class="text-base font-black text-main">Recent Orders</h2>
+              <button type="button" data-admin-tab="orders" class="text-xs font-bold hover:underline cursor-pointer" style="color: var(--accent);">View all →</button>
+            </div>
+            <div id="dashboard-recent-orders" class="table-scroll"></div>
+          </div>
+        </section>
+
+        <!-- 1. Categories Panel -->
+        <section data-admin-panel="categories" class="hidden space-y-6">
+          <div class="surface-elevated rounded-2xl p-6">
+            <h2 class="text-xl font-black text-main mb-1">Add Category</h2>
+            <p class="text-xs text-dim mb-4">Create new product sections for the S. Diy storefront.</p>
+            <form id="add-category-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+              <div>
+                <label for="cat-name" class="block text-xs font-bold text-sub mb-1">Category Name</label>
+                <input id="cat-name" type="text" required placeholder="e.g. Paint &amp; Adhesives" class="input-themed" />
+              </div>
+              <div>
+                <label for="cat-desc" class="block text-xs font-bold text-sub mb-1">Description</label>
+                <input id="cat-desc" type="text" placeholder="Short SEO description" class="input-themed" />
+              </div>
+              <div>
+                <label for="cat-image" class="block text-xs font-bold text-sub mb-1">Default Graphic</label>
+                <select id="cat-image" class="input-themed">
+                  <option value="/images/cat-hardware.svg">Hardware &amp; Tools</option>
+                  <option value="/images/cat-electrical.svg">Electrical &amp; Lighting</option>
+                  <option value="/images/cat-home.svg">Home &amp; Organization</option>
+                  <option value="/images/cat-auto.svg">Auto &amp; Bike Care</option>
+                  <option value="/images/cat-tech.svg">Stationery &amp; Tech</option>
+                  <option value="/images/cat-garden.svg">Garden &amp; Outdoor</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-brand py-2.5 px-4 rounded-xl text-sm cursor-pointer">+ Add Category</button>
+            </form>
+          </div>
+
+          <div class="surface-elevated rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-themed">
+              <h3 class="text-base font-black text-main">All Categories</h3>
+            </div>
+            <div class="table-scroll">
+              <table class="table-themed">
+                <thead>
+                  <tr><th>Category</th><th>Slug</th><th>Description</th><th>Items</th><th>Action</th></tr>
+                </thead>
+                <tbody id="categories-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Items & Prices Panel -->
+        <section data-admin-panel="products" class="hidden space-y-6">
+          <div class="surface-elevated rounded-2xl p-6">
+            <h2 class="text-xl font-black text-main mb-1">Add Item &amp; Price</h2>
+            <p class="text-xs text-dim mb-4">Add new products with MRP, item-level discount %, stock count, and category.</p>
+            <form id="add-product-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div class="lg:col-span-2">
+                <label for="prod-name" class="block text-xs font-bold text-sub mb-1">Item Name</label>
+                <input id="prod-name" type="text" required placeholder="e.g. Soldering Iron Kit 60W" class="input-themed" />
+              </div>
+              <div>
+                <label for="prod-category" class="block text-xs font-bold text-sub mb-1">Category</label>
+                <select id="prod-category" required class="input-themed"></select>
+              </div>
+              <div>
+                <label for="prod-sku" class="block text-xs font-bold text-sub mb-1">SKU (optional)</label>
+                <input id="prod-sku" type="text" placeholder="DIY-EL-901" class="input-themed" />
+              </div>
+              <div>
+                <label for="prod-price" class="block text-xs font-bold text-sub mb-1">Price (₹)</label>
+                <input id="prod-price" type="number" step="0.01" min="0" required placeholder="499" class="input-themed" />
+              </div>
+              <div>
+                <label for="prod-disc" class="block text-xs font-bold text-sub mb-1">Item Discount (%)</label>
+                <input id="prod-disc" type="number" step="0.1" min="0" max="95" value="0" class="input-themed" />
+              </div>
+              <div>
+                <label for="prod-stock" class="block text-xs font-bold text-sub mb-1">Stock Qty</label>
+                <input id="prod-stock" type="number" min="0" value="25" required class="input-themed" />
+              </div>
+              <div>
+                <label for="prod-image" class="block text-xs font-bold text-sub mb-1">Image URL (optional)</label>
+                <input id="prod-image" type="text" placeholder="Uses category icon if blank" class="input-themed" />
+              </div>
+              <div class="lg:col-span-3">
+                <label for="prod-desc" class="block text-xs font-bold text-sub mb-1">Description</label>
+                <input id="prod-desc" type="text" placeholder="Key product specs &amp; features" class="input-themed" />
+              </div>
+              <div class="flex items-end gap-3">
+                <label class="inline-flex items-center gap-2 text-xs font-bold text-sub mb-2.5 cursor-pointer">
+                  <input id="prod-featured" type="checkbox" class="w-4 h-4 accent-amber-400" /> Featured
+                </label>
+                <button type="submit" class="btn-brand flex-1 py-2.5 px-4 rounded-xl text-sm cursor-pointer">+ Add Item</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="surface-elevated rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-themed">
+              <h3 class="text-base font-black text-main">Inventory &amp; Pricing</h3>
+            </div>
+            <div class="table-scroll">
+              <table class="table-themed">
+                <thead>
+                  <tr><th>Item</th><th>MRP</th><th>Discount</th><th>Final Price</th><th>Stock</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="products-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Discounts Panel -->
+        <section data-admin-panel="discounts" class="hidden space-y-6">
+          <div class="surface-elevated rounded-2xl p-6">
+            <h2 class="text-xl font-black text-main mb-1">Add Discount Coupon</h2>
+            <p class="text-xs text-dim mb-4">Create sitewide or category-specific percentage or flat ₹ promo codes.</p>
+            <form id="add-discount-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              <div>
+                <label for="disc-code" class="block text-xs font-bold text-sub mb-1">Coupon Code</label>
+                <input id="disc-code" type="text" required placeholder="SAVE20" class="input-themed uppercase font-bold" />
+              </div>
+              <div>
+                <label for="disc-title" class="block text-xs font-bold text-sub mb-1">Display Title</label>
+                <input id="disc-title" type="text" required placeholder="20% Weekend Flash Sale" class="input-themed" />
+              </div>
+              <div>
+                <label for="disc-type" class="block text-xs font-bold text-sub mb-1">Type</label>
+                <select id="disc-type" class="input-themed">
+                  <option value="percent">Percentage (%)</option>
+                  <option value="fixed">Flat Amount (₹)</option>
+                </select>
+              </div>
+              <div>
+                <label for="disc-value" class="block text-xs font-bold text-sub mb-1">Discount Value</label>
+                <input id="disc-value" type="number" step="0.01" min="1" required placeholder="20" class="input-themed" />
+              </div>
+              <div>
+                <label for="disc-min" class="block text-xs font-bold text-sub mb-1">Min Order (₹)</label>
+                <input id="disc-min" type="number" min="0" value="0" class="input-themed" />
+              </div>
+              <div>
+                <label for="disc-category" class="block text-xs font-bold text-sub mb-1">Applies To</label>
+                <select id="disc-category" class="input-themed"></select>
+              </div>
+              <div>
+                <label for="disc-valid" class="block text-xs font-bold text-sub mb-1">Valid Until (optional)</label>
+                <input id="disc-valid" type="date" class="input-themed" />
+              </div>
+              <div class="flex items-end">
+                <button type="submit" class="btn-accent w-full py-2.5 px-4 rounded-xl text-sm cursor-pointer">+ Add Discount</button>
+              </div>
+              <div class="lg:col-span-4">
+                <label for="disc-desc" class="block text-xs font-bold text-sub mb-1">Short Promo Description</label>
+                <input id="disc-desc" type="text" placeholder="Shown on the storefront promo strip" class="input-themed" />
+              </div>
+            </form>
+          </div>
+
+          <div class="surface-elevated rounded-2xl overflow-hidden">
+            <div class="px-5 py-4 border-b border-themed">
+              <h3 class="text-base font-black text-main">All Discount Coupons</h3>
+            </div>
+            <div class="table-scroll">
+              <table class="table-themed">
+                <thead>
+                  <tr><th>Code</th><th>Offer / Scope</th><th>Value</th><th>Min Order</th><th>Expiry</th><th>Status</th><th>Action</th></tr>
+                </thead>
+                <tbody id="discounts-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. View Orders Panel -->
+        <section data-admin-panel="orders" class="hidden space-y-6">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <h2 class="text-2xl font-black text-main">All Orders</h2>
+              <p class="text-xs text-dim">Track customer &amp; admin-placed orders and update fulfillment status live.</p>
+            </div>
+            <button type="button" data-admin-tab="place-order" class="btn-brand px-4 py-2 rounded-xl text-xs cursor-pointer">+ Place New Order</button>
+          </div>
+
+          <div class="surface-elevated rounded-2xl overflow-hidden">
+            <div class="table-scroll">
+              <table class="table-themed">
+                <thead>
+                  <tr><th>Order #</th><th>Customer</th><th>Items</th><th>Coupon</th><th>Total</th><th>Status</th><th>Payment</th></tr>
+                </thead>
+                <tbody id="orders-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Admin Place Order Panel -->
+        <section data-admin-panel="place-order" class="hidden space-y-6">
+          <div class="surface-elevated rounded-2xl p-6">
+            <h2 class="text-xl font-black text-main mb-1">Place Order (Admin)</h2>
+            <p class="text-xs text-dim mb-5">Create an order for a registered customer or walk-in buyer directly from the admin panel.</p>
+
+            <form id="admin-place-order-form" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <!-- Customer Info -->
+              <div class="lg:col-span-2 space-y-3.5">
+                <div>
+                  <label for="ao-user-select" class="block text-xs font-bold text-sub mb-1">Select Registered User (optional)</label>
+                  <select id="ao-user-select" class="input-themed"></select>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label for="ao-name" class="block text-xs font-bold text-sub mb-1">Customer Name</label>
+                    <input id="ao-name" type="text" required class="input-themed" placeholder="Full name" />
+                  </div>
+                  <div>
+                    <label for="ao-contact" class="block text-xs font-bold text-sub mb-1">Contact No. (Max 10 Digits)</label>
+                    <input id="ao-contact" type="tel" required maxlength="10" pattern="\d{1,10}" inputmode="numeric" class="input-themed" placeholder="9876543210" />
+                  </div>
+                </div>
+                <div>
+                  <label for="ao-email" class="block text-xs font-bold text-sub mb-1">Customer Email</label>
+                  <input id="ao-email" type="email" required class="input-themed" placeholder="customer@example.com" />
+                </div>
+                <div>
+                  <label for="ao-address" class="block text-xs font-bold text-sub mb-1">Shipping Address</label>
+                  <textarea id="ao-address" rows="2" required minlength="5" class="input-themed" placeholder="Delivery address"></textarea>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label for="ao-coupon" class="block text-xs font-bold text-sub mb-1">Coupon Code</label>
+                    <input id="ao-coupon" type="text" class="input-themed uppercase" placeholder="DIY10" />
+                  </div>
+                  <div>
+                    <label for="ao-payment" class="block text-xs font-bold text-sub mb-1">Payment</label>
+                    <select id="ao-payment" class="input-themed">
+                      <option value="Cash on Delivery">Cash on Delivery</option>
+                      <option value="UPI">UPI</option>
+                      <option value="Card">Card</option>
+                      <option value="Store Counter Paid">Store Counter Paid</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="ao-status" class="block text-xs font-bold text-sub mb-1">Initial Status</label>
+                    <select id="ao-status" class="input-themed">
+                      <option value="Confirmed">Confirmed</option>
+                      <option value="Pending">Pending</option>
+                      <option value="Packed">Packed</option>
+                      <option value="Delivered">Delivered</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label for="ao-notes" class="block text-xs font-bold text-sub mb-1">Notes</label>
+                  <input id="ao-notes" type="text" class="input-themed" placeholder="Phone order / counter pickup note" />
+                </div>
+              </div>
+
+              <!-- Order Item Builder -->
+              <div class="surface-alt rounded-2xl p-4 flex flex-col justify-between gap-4">
+                <div class="space-y-3">
+                  <h3 class="text-sm font-black text-main">Add Items to Order</h3>
+                  <select id="ao-product-select" class="input-themed text-xs"></select>
+                  <div class="flex gap-2">
+                    <input id="ao-qty" type="number" min="1" value="1" class="input-themed w-24" aria-label="Quantity" />
+                    <button id="btn-ao-add-item" type="button" class="btn-brand flex-1 rounded-xl text-xs font-bold cursor-pointer">+ Add Item</button>
+                  </div>
+                  <div id="ao-draft-items" class="max-h-56 overflow-y-auto"></div>
+                </div>
+                <div class="pt-3 border-t border-themed space-y-3">
+                  <div class="flex items-center justify-between text-sm font-black text-main">
+                    <span>Est. Subtotal</span>
+                    <span id="ao-draft-total">₹0</span>
+                  </div>
+                  <button type="submit" class="btn-accent w-full py-3 rounded-xl text-sm cursor-pointer">Place Order Now</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Edit Product Modal -->
+  <div id="edit-product-modal" class="hidden fixed inset-0 z-50 backdrop-fade flex items-center justify-center p-4">
+    <div class="surface-elevated w-full max-w-md rounded-2xl p-6 animate-modal relative">
+      <button id="btn-close-edit-prod" type="button" class="absolute top-4 right-4 btn-outline w-8 h-8 rounded-lg text-sm cursor-pointer">✕</button>
+      <h2 class="text-lg font-black text-main mb-4">Edit Item Price / Discount / Stock</h2>
+      <form id="edit-product-form" class="space-y-3.5">
+        <input id="edit-prod-id" type="hidden" />
+        <div>
+          <label for="edit-prod-name" class="block text-xs font-bold text-sub mb-1">Item Name</label>
+          <input id="edit-prod-name" type="text" required class="input-themed" />
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label for="edit-prod-price" class="block text-xs font-bold text-sub mb-1">Price (₹)</label>
+            <input id="edit-prod-price" type="number" step="0.01" min="0" required class="input-themed" />
+          </div>
+          <div>
+            <label for="edit-prod-disc" class="block text-xs font-bold text-sub mb-1">Discount %</label>
+            <input id="edit-prod-disc" type="number" step="0.1" min="0" max="95" required class="input-themed" />
+          </div>
+          <div>
+            <label for="edit-prod-stock" class="block text-xs font-bold text-sub mb-1">Stock</label>
+            <input id="edit-prod-stock" type="number" min="0" required class="input-themed" />
+          </div>
+        </div>
+        <button type="submit" class="btn-brand w-full py-2.5 rounded-xl text-sm cursor-pointer">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

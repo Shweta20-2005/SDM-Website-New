@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DBEAFE"/>
+      <stop offset="100%" stop-color="#FEF3C7"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="240" cy="140" r="105" fill="#FACC15" opacity="0.24"/>
+  <circle cx="240" cy="140" r="76" fill="#FDE047" opacity="0.3"/>
+  <!-- Smart LED bulb -->
+  <g transform="translate(178,44)">
+    <path d="M62 12 C28 12 4 38 4 70 C4 94 18 112 30 128 C36 136 38 148 38 156 L86 156 C86 148 88 136 94 128 C106 112 120 94 120 70 C120 38 96 12 62 12 Z" fill="#FFFFFF" stroke="#1E293B" stroke-width="5"/>
+    <path d="M62 44 L44 82 H62 L52 114 L84 72 H64 L76 44 Z" fill="#F59E0B"/>
+    <rect x="38" y="158" width="48" height="14" rx="4" fill="#475569"/>
+    <rect x="40" y="176" width="44" height="13" rx="4" fill="#334155"/>
+    <path d="M46 193 h32 l-6 14 h-20 z" fill="#1E293B"/>
+  </g>
+  <!-- Energy wave rings -->
+  <path d="M126 108 Q106 126 126 144" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+  <path d="M354 108 Q374 126 354 144" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,9 @@
+node_modules/
+data/
+*.log
+.DS_Store
+Thumbs.db
+Gemini_Generated_Image*.png
+PROMPT FOR WEB.txt
+.env
+.env.*

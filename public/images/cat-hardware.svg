@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="380" cy="70" r="90" fill="#F59E0B" opacity="0.18"/>
+  <circle cx="95" cy="260" r="110" fill="#1F2937" opacity="0.06"/>
+  <!-- Cordless drill silhouette -->
+  <g transform="translate(120,75)">
+    <rect x="30" y="34" width="142" height="58" rx="18" fill="#1F2937"/>
+    <rect x="52" y="42" width="84" height="42" rx="10" fill="#FACC15"/>
+    <rect x="172" y="48" width="24" height="30" rx="4" fill="#6B7280"/>
+    <rect x="196" y="57" width="46" height="12" rx="3" fill="#374151"/>
+    <polygon points="242,59 258,63 242,67" fill="#9CA3AF"/>
+    <path d="M84 92 L122 92 L106 168 L70 168 Z" fill="#1F2937"/>
+    <path d="M90 100 L114 100 L102 152 L80 152 Z" fill="#FACC15"/>
+    <rect x="58" y="166" width="66" height="22" rx="7" fill="#111827"/>
+    <rect x="116" y="92" width="16" height="18" rx="4" fill="#E11D48"/>
+  </g>
+  <!-- Wrench accent -->
+  <g transform="translate(290,195) rotate(-25)" fill="#374151">
+    <rect x="0" y="10" width="96" height="14" rx="7"/>
+    <circle cx="6" cy="17" r="16"/>
+    <circle cx="0" cy="17" r="8" fill="url(#bg)"/>
+    <circle cx="96" cy="17" r="15"/>
+    <rect x="92" y="10" width="20" height="14" fill="url(#bg)"/>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="320" fill="url(#bg)"/>
+  <circle cx="240" cy="170" r="110" fill="#0F172A" opacity="0.06"/>
+  <!-- Stylized car front + inflator gauge -->
+  <g transform="translate(88,108)">
+    <path d="M24 88 L46 28 C52 14 66 6 84 6 H220 C238 6 252 14 258 28 L280 88 Z" fill="#1E293B"/>
+    <path d="M58 24 H246 L262 72 H42 Z" fill="#38BDF8" opacity="0.85"/>
+    <rect x="8" y="78" width="288" height="58" rx="18" fill="#E11D48"/>
+    <rect x="24" y="92" width="56" height="22" rx="8" fill="#FEF08A"/>
+    <rect x="224" y="92" width="56" height="22" rx="8" fill="#FEF08A"/>
+    <rect x="108" y="98" width="88" height="26" rx="6" fill="#0F172A"/>
+    <rect x="34" y="132" width="44" height="24" rx="8" fill="#111827"/>
+    <rect x="226" y="132" width="44" height="24" rx="8" fill="#111827"/>
+  </g>
+</svg>

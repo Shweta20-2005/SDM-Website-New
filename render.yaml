@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: s-diy-web-app
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: "node -v"
+    startCommand: "npm start"
+    healthCheckPath: "/api/health"
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Optional: if you attach a Render Persistent Disk mounted at /var/data,
+      # uncomment the lines below to persist SQLite data across redeploys.
+      # - key: DATA_DIR
+      #   value: /var/data
